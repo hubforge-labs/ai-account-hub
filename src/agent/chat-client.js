@@ -119,7 +119,7 @@ async function sleepAbortable(ms, signal) {
  * Accepts any Web ReadableStream (e.g. from global fetch) or async iterable of string/Uint8Array chunks.
  */
 /**
- * @param {AsyncIterable<Uint8Array>} stream
+ * @param {any} stream
  * @param {{onTextDelta?: ((text: string) => void)|null, signal?: AbortSignal|null}} [options]
  * @returns {Promise<any>}
  */
