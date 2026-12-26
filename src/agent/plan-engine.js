@@ -85,7 +85,7 @@ function countLineDiff(oldText, newText) {
  * @param {string} oldText
  * @param {string} newText
  * @param {{contextLines?: number, maxRows?: number}} [options]
- * @returns {any[]}
+ * @returns {any}
  */
 function buildUnifiedDiffRows(oldText, newText, { contextLines = 3, maxRows = 400 } = {}) {
   const oldLines = splitDiffLines(oldText);
