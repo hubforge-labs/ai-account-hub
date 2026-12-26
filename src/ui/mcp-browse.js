@@ -1,10 +1,11 @@
+// @ts-check
 'use strict';
 
 // Picking a result only fills the form, so the user reviews the command before adding it.
 (() => {
-  const byId = (id) => document.getElementById(id);
-  const query = byId('mcp-search');
-  const results = byId('mcp-results');
+  const byId = (/** @type {string} */ id) => document.getElementById(id);
+  const query = /** @type {HTMLInputElement} */ (byId('mcp-search'));
+  const results = /** @type {HTMLElement} */ (byId('mcp-results'));
   const status = (text) => { byId('mcp-status').textContent = text; };
   const browseStatus = (text) => { byId('mcp-browse-status').textContent = text; };
   const tabs = [...document.querySelectorAll('#modal-mcp [role="tab"]')];
@@ -15,7 +16,7 @@
     for (const tab of tabs) {
       const active = tab === selected;
       tab.setAttribute('aria-selected', String(active));
-      byId(tab.getAttribute('aria-controls')).hidden = !active;
+      byId(/** @type {string} */ (tab.getAttribute('aria-controls'))).hidden = !active;
     }
   }
 
@@ -29,11 +30,11 @@
   function pick(entry) {
     byId('mcp-cancel').click();
     selectTab(byId('mcp-tab-custom'));
-    byId('mcp-name').value = entry.id;
-    byId('mcp-command').value = entry.command;
-    byId('mcp-args').value = entry.args.join('\n');
-    byId('mcp-env').value = entry.requiredEnv.map((name) => `${name}=`).join('\n');
-    const form = document.querySelector('.mcp-custom');
+    (/** @type {HTMLInputElement} */ (byId('mcp-name'))).value = entry.id;
+    (/** @type {HTMLInputElement} */ (byId('mcp-command'))).value = entry.command;
+    (/** @type {HTMLTextAreaElement} */ (byId('mcp-args'))).value = entry.args.join('\n');
+    (/** @type {HTMLTextAreaElement} */ (byId('mcp-env'))).value = entry.requiredEnv.map((name) => `${name}=`).join('\n');
+    const form = /** @type {HTMLDetailsElement} */ (document.querySelector('.mcp-custom'));
     form.open = true;
     form.scrollIntoView({ block: 'nearest' });
     const needs = entry.requiredEnv.length ? ` Fill in: ${entry.requiredEnv.join(', ')}.` : '';
@@ -46,7 +47,7 @@
     const item = element('div', 'mcp-card');
     const icon = element('span', 'mcp-card-icon');
     if (entry.icon) {
-      const image = element('img');
+      const image = /** @type {HTMLImageElement} */ (element('img'));
       image.src = entry.icon;
       image.alt = '';
       icon.append(image);
@@ -57,7 +58,7 @@
     name.title = entry.fullName;
     title.append(name);
     info.append(title, element('p', '', entry.description || 'No description.'), element('small', '', entry.fullName));
-    const add = element('button', 'banner-btn mcp-icon-btn');
+    const add = /** @type {HTMLButtonElement} */ (element('button', 'banner-btn mcp-icon-btn'));
     add.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
     add.title = 'Review and add';
     add.setAttribute('aria-label', `Review and add ${entry.title}`);
@@ -73,7 +74,7 @@
     results.replaceChildren(...[0, 1, 2].map(() => element('div', 'mcp-skeleton')));
     let res;
     try {
-      res = await window.knitz.mcpBrowse(query.value);
+      res = await (/** @type {any} */ (window)).knitz.mcpBrowse(query.value);
     } catch (err) {
       res = { ok: false, error: err instanceof Error ? err.message : String(err) };
     }
