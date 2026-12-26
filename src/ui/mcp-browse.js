@@ -47,7 +47,7 @@
     const item = element('div', 'mcp-card');
     const icon = element('span', 'mcp-card-icon');
     if (entry.icon) {
-      const image = element('img');
+      const image = /** @type {HTMLImageElement} */ (element('img'));
       image.src = entry.icon;
       image.alt = '';
       icon.append(image);
