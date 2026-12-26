@@ -386,6 +386,10 @@ function normalizeRawOperation(rawOp) {
 
 /**
  * Expand, simulate, and validate a proposed plan against the real workspace.
+ * @param {{summary?: string, operations?: any[]}} plan
+ * @param {string} workspaceRoot
+ * @param {{protectedRoots?: string[]|null}} [options]
+ * @returns {any}
  */
 function validatePlan({ summary = 'Workspace changes', operations = [] }, workspaceRoot, { protectedRoots = null } = {}) {
   const cleanSummary = String(summary || 'Workspace changes').trim();
