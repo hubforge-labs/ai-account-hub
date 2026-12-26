@@ -1,10 +1,11 @@
+// @ts-check
 // Drag to reorder the icons on the left rail. The order is remembered on this computer.
 (() => {
   const KEY = 'knitz.railOrder';
-  const tabs = Array.from(document.querySelectorAll('.sidebar-rail .sidebar-mode-tab'));
+  const tabs = /** @type {HTMLElement[]} */ (Array.from(document.querySelectorAll('.sidebar-rail .sidebar-mode-tab')));
   if (tabs.length < 2) return;
-  const list = tabs[0].parentNode;
-  const current = () => Array.from(list.querySelectorAll('.sidebar-mode-tab'));
+  const list = /** @type {HTMLElement} */ (tabs[0].parentNode);
+  const current = () => /** @type {HTMLElement[]} */ (Array.from(list.querySelectorAll('.sidebar-mode-tab')));
   const save = () => {
     try { localStorage.setItem(KEY, JSON.stringify(current().map((t) => t.id))); } catch (_) {}
   };
@@ -17,7 +18,7 @@
     }
   } catch (_) {}
 
-  let dragged = null;
+  let dragged = /** @type {HTMLElement|null} */ (null);
   tabs.forEach((tab) => {
     tab.draggable = true;
     tab.addEventListener('dragstart', (e) => {
